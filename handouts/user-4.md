@@ -21,6 +21,7 @@ Read this whole file before doing any setup or coding.
 7. After each step, report `done`, `blocked`, or `waiting on admin`, with the evidence.
 8. The person is ready to deploy to the branch preview only when bootup steps 1–10 are `done`.
 9. Always tell the human to log in on **normal Chrome**. Never send them to an automation browser, DevTools Chrome, or any agent-controlled browser for Google, GitHub, Grok, Supabase, or Vercel login.
+10. Before clone, test, or local preview, run the **Local tools checklist**. Install a missing tool when needed, then re-check it.
 
 ## Your identity
 
@@ -124,6 +125,29 @@ Always log in on **normal Chrome**. Do this for Google, GitHub, Grok, Supabase, 
 | Branch preview opened while signed out | Vercel sends the browser to a login page. | Sign in on normal Chrome with the invited Vercel account, then reopen the preview URL. |
 | Using a Chrome profile that is not the work login | The site looks signed out, or the wrong account opens. | Use the normal Chrome profile that already holds the work logins. |
 | Asking the agent to “just log in” | The agent has no safe way to complete those logins. | Human logs in on normal Chrome. Agent waits and then checks the result. |
+
+## Local tools checklist
+
+Under admin Steps 1–4, the helper-agent builds and deploys from this machine. Check these tools first. Install only what is missing.
+
+| Tool | Check | Needed for | If missing |
+| --- | --- | --- | --- |
+| Git | `git --version` | Clone, checkout `user-4`, commit, push | Install Git. On Windows, install Git for Windows so `git.exe` and Git Credential Manager are available. |
+| Node.js | `node --version` | `npm test` | Install Node.js LTS. |
+| npm | `npm --version` | `npm ci` | Comes with Node.js. Reinstall Node.js if `npm` is missing. |
+| npx | `npx --version` | Local preview: `npx --yes serve -l 4173` | Comes with Node.js. Reinstall Node.js if `npx` is missing. |
+| Normal Chrome | Human opens it | Branch preview login and viewing | Ask the human to use normal Chrome. Do not install or use an automation browser for login. |
+
+On Windows PowerShell, use `npm.cmd` and `npx.cmd` if `npm` or `npx` is blocked.
+
+| Do not install for the 1–4 path | Why |
+| --- | --- |
+| `vercel` | A push to `user-4` already deploys the branch preview |
+| `supabase` | This path does not need the Supabase CLI |
+| `gh` | Plain `git` can push |
+| Python | Local preview uses `npx serve` |
+
+After any install, re-run the check commands and report the versions. `npx --yes serve` needs network on first run.
 
 ## Agent commands
 
