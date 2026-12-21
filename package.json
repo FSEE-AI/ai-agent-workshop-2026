@@ -4,6 +4,6 @@
   "private": true,
   "description": "Starter for the FSEE AI agent workshop.",
   "scripts": {
-    "test": "node -e \"console.log('ok')\""
+    "test": "node -e \"const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); if(!html.includes('<h1>AI Agent Workshop 2026</h1>')) process.exit(1); if(/sb_secret_|service_role|eyJ/.test(html)) process.exit(1); console.log('ok')\""
   }
 }
