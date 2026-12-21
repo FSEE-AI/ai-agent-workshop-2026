@@ -6,6 +6,9 @@ node_modules/
 .env.*
 !.env.example
 
+# Local handout answers. Never commit.
+handouts/*.placeholders.local.md
+
 # Build
 .next/
 dist/
